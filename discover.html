@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HackMate – Discover</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="render()">
+
+<header class="top-bar">
+  <div class="left-nav">
+    <span class="logo">HackMate</span>
+    <a href="discover.html" class="active">Discover</a>
+    <a href="matches.html">Matches</a>
+    <a href="hackathons.html">Hackathons</a>
+  </div>
+
+  <select id="skillFilter" onchange="render()">
+    <option value="">All Skills</option>
+    <option>React</option>
+    <option>Python</option>
+    <option>UI/UX</option>
+    <option>Android</option>
+  </select>
+</header>
+
+<div class="card-wrapper">
+  <div id="card" class="card"></div>
+</div>
+
+<div class="actions">
+  <button class="reject" onclick="swipe(false)">✕</button>
+  <button class="like" onclick="swipe(true)">✓</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

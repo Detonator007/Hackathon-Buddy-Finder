@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Matches</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="left-nav">
+    <div class="logo">HackMate</div>
+    <a href="discover.html">Discover</a>
+    <a href="matches.html" class="active">Matches</a>
+    <a href="hackathons.html">Hackathons</a>
+  </div>
+</div>
+
+<div class="card-wrapper" id="matchesList"></div>
+
+<script>
+  const matches = JSON.parse(localStorage.getItem("matches")) || [];
+  const container = document.getElementById("matchesList");
+
+  if(matches.length === 0){
+    container.innerHTML = "<h3>No matches yet</h3>";
+  } else {
+    matches.forEach(u => {
+      container.innerHTML += `
+        <div class="card">
+          <div class="profile-row">
+            <img src="${u.img}" class="profile-img">
+            <div class="profile-info">
+              <h3>${u.name}</h3>
+              <p class="skills-text">${u.skills.join(" • ")}</p>
+              <p class="match">Match Score: ${u.matchScore}%</p>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+</script>
+
+</body>
+</html>
